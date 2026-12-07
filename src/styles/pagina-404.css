@@ -1,0 +1,133 @@
+.conteudo-404 {
+   flex: 1;
+   width: 100%;
+   max-width: 760px;
+   margin: 0 auto;
+   padding: 12px clamp(16px, 4vw, 28px) 48px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 28px;
+   text-align: center;
+}
+
+/* O LUSM fica grande no meio, com o balão em cima. */
+.lusm-404 {
+   position: relative;
+   min-height: 230px;
+   margin-top: clamp(96px, 16vw, 120px);
+   display: flex;
+   align-items: flex-end;
+   justify-content: center;
+}
+
+.lusm-404 .lusm {
+   --tamanho-lusm: clamp(140px, 30vw, 180px);
+   position: relative;
+   right: auto;
+   bottom: auto;
+}
+
+.lusm-404 .lusm-balao {
+   right: 50%;
+   bottom: calc(100% + 8px);
+   max-width: min(320px, calc(100vw - 32px));
+   transform: translateX(50%);
+   border-radius: 12px;
+   text-align: left;
+   animation: none;
+}
+
+.selo {
+   display: inline-block;
+   padding: 3px 10px;
+   border-radius: 99px;
+   background: var(--offline);
+   color: #1a0805;
+   font-family: var(--fonte-monoespacada);
+   font-size: 11px;
+   font-weight: 800;
+}
+
+.erro-404 h1 {
+   margin: 12px 0 20px;
+   font-size: clamp(32px, 6vw, 48px);
+   font-weight: 700;
+   line-height: 1.05;
+   letter-spacing: -0.03em;
+   text-wrap: balance;
+}
+
+.terminal-404 {
+   margin: 0 auto 22px;
+   padding: 16px 18px;
+   border: 1px solid var(--borda);
+   border-radius: 12px;
+   background: var(--painel);
+   font-family: var(--fonte-monoespacada);
+   font-size: 14px;
+   line-height: 1.7;
+   text-align: left;
+   overflow-wrap: anywhere;
+}
+
+.terminal-prompt {
+   color: var(--destaque);
+   font-weight: 600;
+}
+
+.terminal-erro {
+   color: var(--offline);
+}
+
+.atalhos {
+   width: 100%;
+}
+
+.atalhos-titulo {
+   margin-bottom: 10px;
+   color: var(--texto-suave);
+   font-family: var(--fonte-monoespacada);
+   font-size: 12px;
+   font-weight: 600;
+}
+
+.atalhos-lista {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+   gap: 10px;
+}
+
+.atalho {
+   min-height: 44px;
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   padding: 12px 14px;
+   border: 1px solid var(--borda);
+   border-radius: 14px;
+   background: var(--painel);
+   color: var(--texto);
+   text-align: left;
+   text-decoration: none;
+   transition: transform 0.2s, border-color 0.2s;
+}
+
+.atalho:hover {
+   transform: translateY(-4px);
+   border-color: var(--cor-do-atalho);
+}
+
+.atalho-nome {
+   color: var(--cor-do-atalho);
+   font-family: var(--fonte-monoespacada);
+   font-size: 13px;
+   font-weight: 800;
+}
+
+
+.atalho-descricao {
+   color: var(--texto-suave);
+   font-size: 13px;
+   line-height: 1.4;
+}

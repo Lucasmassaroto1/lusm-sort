@@ -1,81 +1,111 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0a14">
-  <title>LUSM - Sorte</title>
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#0b0c10">
+   <title>Sorte · lusm.</title>
+   <meta name="claude:search" content="Sorteador de nomes com roleta colorida do ecossistema lusm. Adicione nomes, gire a roleta e veja quem foi sorteado, com contagem de vitórias e gravação do giro em vídeo. Visual escuro com fundo de pontos e um robozinho mascote no canto da tela.">
+   <link rel="icon" href="/favicon.ico" sizes="48x48">
+   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1 class="logo">LUSM <span>-</span> SORTE</h1>
-  </header>
+   <div class="brilho-dos-pontos" aria-hidden="true"></div>
 
-  <main>
-    <section class="stage">
-      <div class="wheel-wrap" id="wrap">
-        <img class="pointer" id="pointer" src="/src/assets/pointer.svg" alt="" draggable="false">
-        <canvas id="wheel" width="1120" height="1120"></canvas>
-        <button class="hub" id="spin" title="Girar">GIRAR</button>
-      </div>
-      <div class="status" id="status"></div>
-    </section>
+   <header class="cabecalho entrada">
+      <a class="cabecalho-marca" href="https://lusm.com.br" aria-label="lusm.com.br, página inicial">
+         <svg class="marca" viewBox="-26.9 -1612.9 4979.9 1761.8" role="img" aria-label="lusm."><path class="marca-letras" d="M440 -1490H96V0H440Z M911.0319999999999 23C1070.032 23 1177.032 -50 1247.032 -171V0H1587.032V-1056H1243.032V-482C1243.032 -338 1173.032 -271 1064.032 -271C955.0319999999999 -271 892.0319999999999 -339 892.0319999999999 -464V-1056H548.0319999999999V-392C548.0319999999999 -132 682.0319999999999 23 911.0319999999999 23Z M2161.064 26C2457.064 26 2657.064 -120 2657.064 -337C2657.064 -494 2555.064 -585 2338.064 -625L2126.064 -664C2053.064 -678 2012.0639999999999 -707 2012.0639999999999 -751C2012.0639999999999 -803 2064.064 -842 2154.064 -842C2245.064 -842 2311.064 -787 2313.064 -713H2630.064C2624.064 -938 2437.064 -1078 2142.064 -1078C1848.0639999999999 -1078 1669.0639999999999 -944 1669.0639999999999 -735C1669.0639999999999 -568 1780.0639999999999 -461 1988.0639999999999 -424L2179.064 -390C2263.064 -375 2307.064 -347 2307.064 -301C2307.064 -248 2251.064 -211 2156.064 -211C2055.064 -211 1994.0639999999999 -260 1984.0639999999999 -338H1645.0639999999999C1664.0639999999999 -113 1869.0639999999999 26 2161.064 26Z M2714.096 0H3058.096V-615C3058.096 -732 3127.096 -800 3221.096 -800C3314.096 -800 3377.096 -734 3377.096 -631V0H3706.096V-622C3706.096 -729 3768.096 -800 3866.096 -800C3959.096 -800 4025.096 -739 4025.096 -627V0H4370.096V-703C4370.096 -938 4221.096 -1079 4013.096 -1079C3862.096 -1079 3728.096 -1004 3674.096 -866C3631.096 -1004 3509.096 -1079 3368.096 -1079C3231.096 -1079 3106.096 -1009 3045.096 -858V-1056H2714.096Z"/><path class="marca-ponto" d="M4642.128 19C4746.128 19 4830.128 -65 4830.128 -170C4830.128 -274 4746.128 -358 4642.128 -358C4538.128 -358 4454.128 -274 4454.128 -170C4454.128 -65 4538.128 19 4642.128 19Z"/></svg>
+      </a>
+      <span class="cabecalho-projeto"><span aria-hidden="true">/</span> sorte</span>
+      <nav class="cabecalho-acoes" aria-label="Ações">
+         <a class="botao-icone" href="https://github.com/Lucasmassaroto1" aria-label="GitHub de Lucas Silva Massaroto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+         </a>
+      </nav>
+   </header>
 
-    <aside class="panel">
-      <h2>Participantes <span class="count" id="count">0</span></h2>
-      <div class="add">
-        <textarea id="input" rows="1" placeholder="Digite um nome e aperte Enter"></textarea>
-        <button class="btn" id="addBtn">Adicionar</button>
-      </div>
-      <div class="hint">Dica: cole vários nomes de uma vez (um por linha ou separados por vírgula).</div>
-      <div class="opts">
-        <button class="btn ghost" id="shuffle">Embaralhar posições</button>
-        <button class="btn ghost" id="clear">Limpar</button>
-        <button class="btn ghost rec" id="rec" aria-pressed="false">Gravar</button>
-      </div>
-      <div class="msg" id="msg"></div>
-      <ul class="names" id="list"></ul>
-    </aside>
-  </main>
+   <main class="conteudo">
+      <section class="palco entrada" aria-label="Roleta">
+         <div class="wheel-wrap" id="wrap">
+            <img class="pointer" id="pointer" src="/src/assets/pointer.svg" alt="" draggable="false">
+            <canvas id="wheel" width="1120" height="1120" aria-label="Roleta com os nomes"></canvas>
+            <button class="hub" id="spin" title="Girar">GIRAR</button>
+         </div>
+         <div class="status" id="status" aria-live="polite"></div>
+      </section>
 
-  <footer>© <span id="year"></span> LUSM - Lucas Silva Massaroto</footer>
+      <section class="lateral">
+         <div class="titulo-projeto entrada">
+            <h1 class="titulo-sorte">SORTE</h1>
+            <p class="subtitulo">Sorteador de nomes com roleta</p>
+         </div>
 
-  <div class="overlay" id="overlay">
-    <div class="card">
-      <img class="trophy" src="/src/assets/icons/trofeu.svg" alt="" width="72" height="72">
-      <div class="lbl">O sorteado é</div>
-      <div class="win" id="winName">—</div>
-      <div class="vid" id="vidBox" hidden>
-        <video id="vidPreview" muted playsinline loop></video>
-        <div class="vid-side">
-          <span class="vid-status" id="vidStatus">Finalizando o vídeo…</span>
-          <a class="btn ghost vid-dl" id="vidDownload" aria-disabled="true">Baixar vídeo</a>
-        </div>
-      </div>
-      <div class="row">
-        <button class="btn" id="again">Girar de novo</button>
-        <button class="btn ghost" id="close">Fechar</button>
-      </div>
-    </div>
-  </div>
-  <div class="overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgText">
-    <div class="card dlg">
-      <div class="dlg-ico" id="dlgIcon" aria-hidden="true"></div>
-      <h3 class="dlg-title" id="dlgTitle"></h3>
-      <p class="dlg-text" id="dlgText"></p>
-      <div class="row">
-        <button class="btn" id="dlgOk">OK</button>
-        <button class="btn ghost" id="dlgCancel">Cancelar</button>
-      </div>
-    </div>
-  </div>
-  <canvas id="confetti"></canvas>
+         <aside class="panel entrada" aria-label="Participantes">
+            <h2>participantes <span class="count" id="count">0</span></h2>
+            <div class="add">
+               <label class="campo-terminal vazio" id="campoTerminal">
+                  <span class="campo-prefixo" aria-hidden="true">~/sorte.lusm.com.br $</span>
+                  <span class="campo-cursor" aria-hidden="true"></span>
+                  <textarea id="input" rows="1" placeholder="digite um nome e aperte Enter" aria-label="Nome do participante"></textarea>
+               </label>
+            </div>
+            <div class="add-linha">
+               <button class="btn" id="addBtn">Adicionar</button>
+               <span class="hint">Cole vários de uma vez: um por linha ou separados por vírgula.</span>
+            </div>
+            <div class="opts">
+               <button class="btn ghost" id="shuffle">Embaralhar</button>
+               <button class="btn ghost" id="clear">Limpar</button>
+               <button class="btn ghost rec" id="rec" aria-pressed="false">Gravar</button>
+            </div>
+            <div class="msg" id="msg" role="status"></div>
+            <ul class="names" id="list"></ul>
+         </aside>
+      </section>
+   </main>
 
-  <script type="module" src="/src/main.ts"></script>
+   <footer class="rodape">
+      <span>© <span id="year"></span> lusm.com.br</span>
+      <span class="rodape-lema">{ build · ship · repeat }</span>
+      <span>Lucas S. Massaroto</span>
+   </footer>
+
+   <div class="overlay" id="overlay">
+      <div class="card">
+         <img class="trophy" src="/src/assets/icons/trofeu.svg" alt="" width="72" height="72">
+         <div class="lbl">o sorteado é</div>
+         <div class="win" id="winName">—</div>
+         <div class="vid" id="vidBox" hidden>
+            <video id="vidPreview" muted playsinline loop></video>
+            <div class="vid-side">
+               <span class="vid-status" id="vidStatus">Finalizando o vídeo…</span>
+               <a class="btn ghost vid-dl" id="vidDownload" aria-disabled="true">Baixar vídeo</a>
+            </div>
+         </div>
+         <div class="row">
+            <button class="btn" id="again">Girar de novo</button>
+            <button class="btn ghost" id="close">Fechar</button>
+         </div>
+      </div>
+   </div>
+   <div class="overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgText">
+      <div class="card dlg">
+         <div class="dlg-ico" id="dlgIcon" aria-hidden="true"></div>
+         <h3 class="dlg-title" id="dlgTitle"></h3>
+         <p class="dlg-text" id="dlgText"></p>
+         <div class="row">
+            <button class="btn" id="dlgOk">OK</button>
+            <button class="btn ghost" id="dlgCancel">Cancelar</button>
+         </div>
+      </div>
+   </div>
+   <canvas id="confetti" aria-hidden="true"></canvas>
+
+   <div id="lusm"></div>
+
+   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

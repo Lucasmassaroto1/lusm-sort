@@ -1,0 +1,30 @@
+/* Cores e fontes do ecossistema lusm. (iguais em todos os projetos) */
+:root {
+   --fundo: #0b0c10;
+   --painel: #121319;
+   --borda: #23252e;
+   --texto: #ecedf2;
+   --texto-suave: #8b8e9c;
+   --pontos-do-fundo: #1c1e26;
+   --destaque: #66fcf1;
+   --online: #7ee08a;
+   --offline: #ef6f5e;
+   --cor-projeto: #ffc83d;
+   --fonte-texto: "Inter", system-ui, sans-serif;
+   --fonte-monoespacada: "JetBrains Mono", ui-monospace, monospace;
+
+   /* Derivados usados neste projeto */
+   --painel-elevado: color-mix(in srgb, var(--painel) 82%, var(--texto) 4%);
+   --cor-projeto-suave: color-mix(in srgb, var(--cor-projeto) 16%, transparent);
+   --sombra: 0 18px 50px rgb(0 0 0 / 0.45);
+   --altura-cabecalho: 64px;
+   --altura-rodape: 44px;
+   --reserva-lusm: 96px;
+   color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+   :root {
+      --reserva-lusm: 124px;
+   }
+}
