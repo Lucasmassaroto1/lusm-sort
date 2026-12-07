@@ -1,16 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <title>Sorte · lusm.</title>
   <defs>
-    <radialGradient id="g" cx="78%" cy="18%" r="80%">
+    <radialGradient id="brilho" cx="78%" cy="18%" r="80%">
       <stop offset="0" stop-color="#ffc83d" stop-opacity=".2"/>
       <stop offset=".6" stop-color="#ffc83d" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="aro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset=".5" stop-color="#ffc83d"/>
+      <stop offset="1" stop-color="#b86b00"/>
+    </linearGradient>
+    <radialGradient id="sombra-das-fatias" cx="512" cy="556" r="318" gradientUnits="userSpaceOnUse">
+      <stop offset=".25" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".7" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+  <!-- moldura do ecossistema lusm. -->
   <rect width="1024" height="1024" rx="180" fill="#0b0c10"/>
-  <rect width="1024" height="1024" rx="180" fill="url(#g)"/>
+  <rect width="1024" height="1024" rx="180" fill="url(#brilho)"/>
   <rect x="1.5" y="1.5" width="1021" height="1021" rx="178.5" fill="none" stroke="#ffc83d" stroke-opacity=".28" stroke-width="3"/>
-  <g transform="translate(261.7 881.3) scale(0.50216)">
-    <path fill="#e8eaed" d="M440 -1490H96V0H440Z"/>
-    <path fill="#66fcf1" d="M713.0319999999999 19C817.0319999999999 19 901.0319999999999 -65 901.0319999999999 -170C901.0319999999999 -274 817.0319999999999 -358 713.0319999999999 -358C609.0319999999999 -358 525.0319999999999 -274 525.0319999999999 -170C525.0319999999999 -65 609.0319999999999 19 713.0319999999999 19Z"/>
+  <!-- roleta -->
+  <circle cx="512" cy="556" r="352" fill="url(#aro)"/>
+  <circle cx="512" cy="556" r="326" fill="#0b0c10"/>
+  <g stroke="#0b0c10" stroke-width="10" stroke-linejoin="round">
+    <path fill="#ff4d6d" d="M512 556L512.0 238.0A318 318 0 0 1 736.9 331.1Z"/>
+    <path fill="#ffc83d" d="M512 556L736.9 331.1A318 318 0 0 1 830.0 556.0Z"/>
+    <path fill="#3b82f6" d="M512 556L830.0 556.0A318 318 0 0 1 736.9 780.9Z"/>
+    <path fill="#2ee59d" d="M512 556L736.9 780.9A318 318 0 0 1 512.0 874.0Z"/>
+    <path fill="#a855f7" d="M512 556L512.0 874.0A318 318 0 0 1 287.1 780.9Z"/>
+    <path fill="#ff9f1c" d="M512 556L287.1 780.9A318 318 0 0 1 194.0 556.0Z"/>
+    <path fill="#06b6d4" d="M512 556L194.0 556.0A318 318 0 0 1 287.1 331.1Z"/>
+    <path fill="#84cc16" d="M512 556L287.1 331.1A318 318 0 0 1 512.0 238.0Z"/>
   </g>
+  <circle cx="512" cy="556" r="318" fill="url(#sombra-das-fatias)"/>
+  <!-- centro com o ponto ciano da marca -->
+  <circle cx="512" cy="556" r="92" fill="#0b0c10"/>
+  <circle cx="512" cy="556" r="76" fill="url(#aro)"/>
+  <circle cx="512" cy="556" r="34" fill="#66fcf1"/>
+  <!-- ponteiro -->
+  <path d="M512 300 L446 176 A74 74 0 1 1 578 176 Z" fill="url(#aro)" stroke="#0b0c10" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="512" cy="150" r="22" fill="#0b0c10"/>
 </svg>
