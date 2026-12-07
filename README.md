@@ -89,7 +89,7 @@ src/
 
 ## Imagens
 
-- `public/favicon.ico`, `public/favicon.svg`: ícone da aba do navegador
+- `public/favicon.svg`, `favicon-32x32.png`, `favicon.ico`, `apple-touch-icon.png`: ícones do site, no padrão do hub lusm. (quadrado escuro com o "l."), com brilho e borda na cor do Sorte
 - `src/assets/pointer.svg`: ponteiro da roleta
 - `src/assets/icons/`: ícones dos botões, do troféu e da coroa das vitórias (SVG)
 
