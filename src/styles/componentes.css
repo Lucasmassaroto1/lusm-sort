@@ -1,0 +1,90 @@
+/* Botão principal: cor do projeto, texto escuro, JetBrains Mono 700 */
+.btn {
+   min-height: 44px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   padding: 0 18px;
+   border: 1px solid transparent;
+   border-radius: 10px;
+   background: var(--cor-projeto);
+   color: #1a1300;
+   font-family: var(--fonte-monoespacada);
+   font-size: 14px;
+   font-weight: 700;
+   text-decoration: none;
+   cursor: pointer;
+   transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 8px 22px color-mix(in srgb, var(--cor-projeto) 40%, transparent);
+}
+
+.btn:active {
+   transform: translateY(0);
+}
+
+.btn:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+   transform: none;
+   box-shadow: none;
+}
+
+/* Botão secundário: painel com borda, hover em ciano */
+.btn.ghost {
+   background: var(--painel);
+   border-color: var(--borda);
+   color: var(--texto);
+   font-size: 13px;
+   font-weight: 600;
+   padding: 0 14px;
+}
+
+.btn.ghost:hover {
+   transform: none;
+   box-shadow: none;
+   border-color: var(--destaque);
+   color: var(--destaque);
+}
+
+.btn.danger {
+   background: var(--offline);
+   color: #1a0805;
+}
+
+.btn.danger:hover {
+   box-shadow: 0 8px 22px color-mix(in srgb, var(--offline) 40%, transparent);
+}
+
+.ico {
+   display: inline-flex;
+}
+
+.ico svg {
+   width: 16px;
+   height: 16px;
+}
+
+.btn.rec.unsupported {
+   opacity: 0.6;
+}
+
+.btn.rec.on {
+   border-color: var(--offline);
+   background: color-mix(in srgb, var(--offline) 12%, var(--painel));
+   color: var(--offline);
+}
+
+.btn.rec.on .ico {
+   animation: gravando-piscando 1.2s ease-in-out infinite;
+}
+
+@keyframes gravando-piscando {
+   50% {
+      opacity: 0.35;
+   }
+}

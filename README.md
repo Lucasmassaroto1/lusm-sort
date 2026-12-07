@@ -1,6 +1,12 @@
-# LUSM - Sorte
+# Sorte · lusm.
 
-Roleta de sorteio honesta, feita em **TypeScript** com **Vite**. Cada nome ocupa uma fatia, o sorteado continua na roleta e o resultado é escolhido por um gerador criptográfico.
+Roleta de sorteio honesta, feita em **TypeScript** com **Vite**, parte do ecossistema [lusm.com.br](https://lusm.com.br) (`sorte.lusm.com.br`). Cada nome ocupa uma fatia, o sorteado continua na roleta e o resultado é escolhido por um gerador criptográfico.
+
+## Visual (padrão lusm.)
+
+- **Casca comum do ecossistema:** cores e fontes do hub (Inter e JetBrains Mono), fundo de pontos com brilho perto do mouse, cabeçalho `lusm. / sorte`, rodapé padrão, botões e campos no padrão, página 404 e o mascote **LUSM**.
+- **Própria do Sorte:** a roleta colorida, a cor dourada `#ffc83d` e o Bebas Neue só no título e no botão GIRAR.
+- **LUSM:** robozinho no canto de baixo à direita. Faz suspense durante o giro (rosto `$ $`), comemora com o nome do vencedor, dá dicas no clique, faz truques com cliques seguidos e dorme depois de 40 s parado. Ele só reage a eventos (`src/eventos.ts`), sem mexer no HTML da roleta.
 
 ## Como rodar
 
@@ -55,11 +61,18 @@ Os testes em `src/spin.test.ts` confirmam que a roleta sempre para no nome sorte
 ## Estrutura
 
 ```
-index.html          página
+index.html          página principal
+404.html            página de erro (a Vercel mostra para endereços que não existem)
 public/             favicons
 src/
   assets/           ponteiro e ícones em SVG
   main.ts           interface: lista, botões, giro, resultado
+  casca.ts          casca comum lusm. (brilho dos pontos, ano do rodapé)
+  eventos.ts        avisos tipados entre as partes (ex.: "sorteio feito")
+  lusm/             mascote: desenho, rostos, falas, truques, controlador e reações
+  pagina404.ts      página 404 (404.html)
+  projetos.ts       projetos do ecossistema (atalhos da 404)
+  label.ts          encaixe dos nomes nas fatias
   recorder.ts       grava o vídeo do giro (canvas + MediaRecorder)
   text.ts           limpeza, comparação e corte de nomes
   browser.ts        identifica o navegador para o aviso da gravação
@@ -70,7 +83,7 @@ src/
   random.ts         aleatoriedade criptográfica e embaralhamento
   confetti.ts       animação de confete
   types.ts          tipos e cores
-  style.css         visual
+  styles/           visual, um arquivo por assunto (tokens, base, cabeçalho, rodapé, componentes, roleta, painel, janelas, 404)
   *.test.ts         testes
 ```
 
@@ -82,4 +95,4 @@ src/
 
 ---
 
-© LUSM - Lucas Silva Massaroto
+© lusm.com.br · Lucas S. Massaroto

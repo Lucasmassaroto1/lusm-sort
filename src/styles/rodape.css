@@ -1,0 +1,27 @@
+.rodape {
+   flex: none;
+   min-height: var(--altura-rodape);
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: center;
+   gap: 4px 18px;
+   padding: 10px 16px;
+   border-top: 1px solid var(--borda);
+   background: color-mix(in srgb, var(--fundo) 88%, transparent);
+   color: var(--texto-suave);
+   font-family: var(--fonte-monoespacada);
+   font-size: 12px;
+}
+
+.rodape-lema {
+   opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+   .rodape-lema {
+      order: 3;
+      width: 100%;
+      text-align: center;
+   }
+}

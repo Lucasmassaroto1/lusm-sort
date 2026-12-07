@@ -1,0 +1,27 @@
+/** Falas do LUSM no Sorte. Curtas: no celular o balão fica numa faixa baixa. */
+export const falas = {
+   chegada: "Oi! Eu sou o LUSM. Bora sortear?",
+   dicas: [
+      "Cole vários nomes de uma vez: um por linha ou separados por vírgula.",
+      "Aperte Espaço para girar a roleta.",
+      "Nome repetido ganha outra fatia, e mais chance.",
+      "Ligue o Gravar e o giro vira um vídeo MP4.",
+      "Passe o mouse na coroa para ver a % de vitórias.",
+      "O lápis ao lado do nome serve para editar.",
+      "O sorteio usa o gerador criptográfico do navegador. Sem truque!",
+   ],
+   suspense: ["Rodando… quem será?", "Segura a respiração…", "Não pisca!", "Vai, vai, vai…"],
+   vencedor: (nome: string): string[] => [`Deu ${nome}! Parabéns!`, `${nome} levou essa!`, `É ${nome}! Que sorte!`],
+   anotado: "Anotado!",
+   primeiroNome: "Anotado! Falta mais um para girar.",
+   prontoParaGirar: "Pronto, já dá para girar!",
+   nomesAdicionados: (quantidade: number): string => `${quantidade} nomes anotados!`,
+   repetido: "Opa, nome repetido. Ele ganha mais uma fatia.",
+   listaLimpa: "Tudo limpo. Começando do zero!",
+   embaralhado: "Embaralhei as posições.",
+   gravacaoLigada: "Gravando! O próximo giro vira vídeo.",
+   gravacaoDesligada: "Gravação desligada.",
+   recusa: "Hmm, isso não deu certo.",
+   acordou: "Opa! Cochilei um pouco.",
+   tonto: "Tô vendo estrelas…",
+};

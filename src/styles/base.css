@@ -1,0 +1,98 @@
+* {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+/* A cor de fundo fica no html e a grade no body, para a camada de brilho (z-index negativo) aparecer. */
+html {
+   background: var(--fundo);
+   overflow-x: clip;
+}
+
+body {
+   position: relative;
+   z-index: 0;
+   min-height: 100dvh;
+   display: flex;
+   flex-direction: column;
+   overflow-x: clip;
+   color: var(--texto);
+   font-family: var(--fonte-texto);
+   font-size: 15px;
+   line-height: 1.6;
+   background-image: radial-gradient(var(--pontos-do-fundo) 1px, transparent 1px);
+   background-size: 22px 22px;
+   background-attachment: fixed;
+   animation: pontos-deslizando 6s linear infinite;
+}
+
+@keyframes pontos-deslizando {
+   from {
+      background-position: 0 0;
+   }
+   to {
+      background-position: 22px 22px;
+   }
+}
+
+/* Pontos perto do cursor acendem em ciano (só com mouse). */
+.brilho-dos-pontos {
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   pointer-events: none;
+   opacity: 0;
+   background-image: radial-gradient(var(--destaque) 1px, transparent 1px);
+   background-size: 22px 22px;
+   animation: pontos-deslizando 6s linear infinite;
+   -webkit-mask-image: radial-gradient(200px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), #000 0%, transparent 100%);
+   mask-image: radial-gradient(200px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), #000 0%, transparent 100%);
+   transition: opacity 0.4s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+   .brilho-dos-pontos {
+      opacity: 0.9;
+   }
+}
+
+:focus-visible {
+   outline: 2px solid var(--destaque);
+   outline-offset: 2px;
+}
+
+button,
+textarea,
+input {
+   font: inherit;
+   color: inherit;
+}
+
+/* Entrada da página: sobe 10 px e aparece, um elemento depois do outro. */
+.entrada {
+   animation: entrada-sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.entrada:nth-of-type(2) {
+   animation-delay: 0.08s;
+}
+
+.palco.entrada {
+   animation-delay: 0.12s;
+}
+
+.titulo-projeto.entrada {
+   animation-delay: 0.18s;
+}
+
+.panel.entrada {
+   animation-delay: 0.26s;
+}
+
+@keyframes entrada-sobe {
+   from {
+      opacity: 0;
+      transform: translateY(10px);
+   }
+}

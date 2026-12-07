@@ -1,6 +1,16 @@
-import { defineConfig } from 'vitest/config';
+import { resolve } from "node:path";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  // caminhos relativos: o build funciona em qualquer pasta ou hospedagem (GitHub Pages, Netlify, etc.)
-  base: './',
+   // Caminhos relativos: o build funciona em qualquer pasta ou hospedagem.
+   base: "./",
+   build: {
+      rollupOptions: {
+         // 404.html: a Vercel mostra esta página para endereços que não existem.
+         input: {
+            principal: resolve(__dirname, "index.html"),
+            naoEncontrada: resolve(__dirname, "404.html"),
+         },
+      },
+   },
 });

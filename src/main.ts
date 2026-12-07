@@ -1,4 +1,14 @@
-import './style.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/cabecalho.css';
+import './styles/rodape.css';
+import './styles/componentes.css';
+import './styles/roleta.css';
+import './styles/painel.css';
+import './styles/janelas.css';
+import { iniciarCasca } from './casca';
+import { avisar } from './eventos';
+import { iniciarLusmDoSorte } from './lusm/reactions';
 import { COLORS, MAX_NAME_LENGTH, MAX_NAMES, type Entry, type HistoryItem } from './types';
 import { secureShuffle } from './random';
 import { easeOut, indexAtPointer, mod, planSpin, TAU } from './spin';
@@ -144,7 +154,7 @@ function renderList(): void {
   ui.count.classList.toggle('full', entries.length >= MAX_NAMES);
   const full = entries.length >= MAX_NAMES;
   ui.addBtn.disabled = full;
-  ui.input.placeholder = full ? `Limite de ${MAX_NAMES} nomes atingido` : 'Digite um nome e aperte Enter';
+  ui.input.placeholder = full ? `Limite de ${MAX_NAMES} nomes atingido` : 'digite um nome e aperte Enter';
   animateList = true;
   renderWins();
 }
@@ -253,9 +263,12 @@ function refresh(): void {
 }
 
 // ---------- Adicionar nomes ----------
+const campoTerminal = el('campoTerminal');
 function autoGrow(): void {
   ui.input.style.height = 'auto';
-  ui.input.style.height = `${Math.min(ui.input.scrollHeight, 180)}px`;
+  ui.input.style.height = `${Math.min(ui.input.scrollHeight, 160)}px`;
+  // Cursor de bloco piscando só com o campo vazio.
+  campoTerminal.classList.toggle('vazio', ui.input.value === '');
 }
 
 function addNames(): void {
@@ -273,11 +286,13 @@ function addNames(): void {
       ui.input.value = '';
       autoGrow();
       showMsg('Nome vazio ou só com caracteres invisíveis: ignorado.');
+      avisar('acao-recusada', { motivo: 'Esse nome é invisível! Não dá para sortear.' });
     }
     return;
   }
   if (entries.length >= MAX_NAMES) {
     showMsg(`Limite de ${MAX_NAMES} nomes atingido. Remova alguém para adicionar outro.`);
+    avisar('acao-recusada', { motivo: `Lista cheia! O limite é ${MAX_NAMES} nomes.` });
     return;
   }
 
@@ -299,6 +314,7 @@ function addNames(): void {
   ui.input.value = '';
   autoGrow();
   refresh();
+  if (added) avisar('nomes-adicionados', { quantidade: added, repetidos: repeated.length, total: entries.length });
   const list = (xs: string[]): string => xs.slice(0, 4).join(', ') + (xs.length > 4 ? '…' : '');
   if (invisible) {
     showMsg(`${invisible} ${invisible === 1 ? 'nome vazio ou invisível foi ignorado' : 'nomes vazios ou invisíveis foram ignorados'}.`, 'warn');
@@ -317,7 +333,10 @@ ui.addBtn.onclick = addNames;
 ui.input.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addNames(); }
 });
-ui.input.addEventListener('input', autoGrow);
+ui.input.addEventListener('input', () => {
+  autoGrow();
+  if (ui.input.value) avisar('digitando', {});
+});
 ui.input.addEventListener('paste', () =>
   setTimeout(() => { if (/[\n,;]/.test(ui.input.value)) addNames(); }, 0));
 
@@ -330,7 +349,7 @@ ui.shuffle.onclick = () => {
     { duration: 450, easing: 'cubic-bezier(.3,1.5,.5,1)' },
   );
   refresh();
-  showMsg('Posições embaralhadas!', true);
+  avisar('nomes-embaralhados', {});
 };
 
 function paintClear(): void {
@@ -353,6 +372,7 @@ ui.clear.onclick = async () => {
   history = [];
   wheel.rotation = 0;
   refresh();
+  avisar('lista-limpa', {});
 };
 
 // ---------- Janela de aviso / confirmação ----------
@@ -427,7 +447,7 @@ ui.rec.onclick = () => {
   if (wheel.spinning) return;
   recordOn = !recordOn;
   paintRec();
-  showMsg(recordOn ? 'Gravação ligada: o próximo giro vira um vídeo MP4.' : 'Gravação desligada.', true);
+  avisar('gravacao-alternada', { ligada: recordOn });
 };
 paintRec();
 let videoToken = 0;
@@ -456,6 +476,7 @@ function videoFileName(winner: string): string {
 function spin(): void {
   if (wheel.spinning || entries.length < 2) return;
   resetVideo();
+  avisar('sorteio-iniciado', { participantes: entries.length });
   try {
     if (recordOn) recorder?.start();
   } catch (err) {
@@ -504,6 +525,7 @@ function finish(winnerIndex: number): void {
   const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   history.push({ name: winner.name, n: history.length + 1, time, entryId: winner.id });
   renderWins();
+  avisar('sorteio-feito', { nome: winner.name, participantes: n });
 
   ui.winName.textContent = winner.name;
   if (recorder?.recording) {
@@ -567,3 +589,7 @@ paintClear();
 setButton(ui.shuffle, 'embaralhar', 'Embaralhar posições');
 refresh();
 void document.fonts?.ready.then(() => { wheel.invalidate(); wheel.draw(entries); });
+
+// ---------- Casca lusm. e mascote ----------
+iniciarCasca();
+iniciarLusmDoSorte(el('lusm'));

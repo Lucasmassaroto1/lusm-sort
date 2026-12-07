@@ -1,0 +1,179 @@
+/* Layout: roleta à esquerda, título e painel à direita. Embaixo fica o espaço reservado do LUSM. */
+.conteudo {
+   flex: 1;
+   width: 100%;
+   max-width: 1200px;
+   margin: 0 auto;
+   padding: 8px clamp(16px, 3vw, 28px) var(--reserva-lusm);
+   display: grid;
+   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.85fr);
+   gap: clamp(20px, 3vw, 40px);
+   align-items: center;
+}
+
+.palco {
+   min-width: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.wheel-wrap {
+   /* Cabe na coluna e na altura da tela (cabeçalho, rodapé, espaço do LUSM e status). */
+   --size: min(100%, 600px, calc(100dvh - var(--altura-cabecalho) - var(--altura-rodape) - var(--reserva-lusm) - 70px));
+   position: relative;
+   width: var(--size);
+   aspect-ratio: 1;
+   min-width: 220px;
+   margin-top: 3%;
+   container-type: inline-size;
+}
+
+.wheel-wrap::before {
+   content: "";
+   position: absolute;
+   inset: -2.5%;
+   border-radius: 50%;
+   background: conic-gradient(from var(--angulo-brilho), #ffc83d, #ff9f1c, #ff4d6d, #a855f7, #3b82f6, #2ee59d, #ffc83d);
+   filter: blur(4cqi);
+   opacity: 0.32;
+   animation: brilho-girando 8s linear infinite;
+}
+
+
+.wheel-wrap.spinning::before {
+   opacity: 0.7;
+   animation-duration: 1.2s;
+}
+
+@property --angulo-brilho {
+   syntax: "<angle>";
+   inherits: false;
+   initial-value: 0deg;
+}
+
+@keyframes brilho-girando {
+   to {
+      --angulo-brilho: 360deg;
+   }
+}
+
+canvas#wheel {
+   position: relative;
+   width: 100%;
+   height: 100%;
+   display: block;
+   border-radius: 50%;
+}
+
+.pointer {
+   position: absolute;
+   top: -3.4%;
+   left: 50%;
+   z-index: 3;
+   width: 8.5%;
+   height: auto;
+   transform: translateX(-50%);
+   transform-origin: 50% 25%;
+   filter: drop-shadow(0 1cqi 1.4cqi #0009);
+   user-select: none;
+   pointer-events: none;
+}
+
+.pointer.tick {
+   animation: ponteiro-balanca 0.12s ease-out;
+}
+
+@keyframes ponteiro-balanca {
+   40% {
+      transform: translateX(-50%) rotate(-18deg);
+   }
+   100% {
+      transform: translateX(-50%) rotate(0);
+   }
+}
+
+.hub {
+   position: absolute;
+   inset: 0;
+   z-index: 2;
+   width: 21%;
+   height: 21%;
+   margin: auto;
+   border: none;
+   border-radius: 50%;
+   cursor: pointer;
+   background: radial-gradient(circle at 35% 30%, #fff6d0, var(--cor-projeto) 40%, #ff9f1c 75%, #b86b00);
+   box-shadow: 0 0 0 1.1cqi #0b0a14, 0 0 0 1.6cqi var(--cor-projeto), 0 1.8cqi 5cqi #000a, inset 0 -1cqi 2cqi #0004;
+   color: #3a2300;
+   font-family: "Bebas Neue", sans-serif;
+   font-size: 5.4cqi;
+   letter-spacing: 0.35cqi;
+   transition: transform 0.15s;
+}
+
+.hub:hover:not(:disabled) {
+   transform: scale(1.07);
+}
+
+.hub:active:not(:disabled) {
+   transform: scale(0.95);
+}
+
+.hub:disabled {
+   cursor: not-allowed;
+   filter: grayscale(0.4) brightness(0.85);
+}
+
+.hub.pulse {
+   animation: hub-pulsando 1.6s ease-in-out infinite;
+}
+
+@keyframes hub-pulsando {
+   50% {
+      box-shadow: 0 0 0 1.1cqi #0b0a14, 0 0 0 1.6cqi var(--cor-projeto), 0 0 7cqi 2cqi #ffc83d88, inset 0 -1cqi 2cqi #0004;
+   }
+}
+
+.status {
+   margin-top: 14px;
+   min-height: 26px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   color: var(--texto-suave);
+   font-size: 14px;
+   text-align: center;
+}
+
+.status .warn {
+   display: inline-flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   color: var(--cor-projeto);
+}
+
+.status .warn b {
+   color: var(--texto);
+}
+
+.status svg {
+   width: 18px;
+   height: 18px;
+}
+
+@media (max-width: 900px) {
+   .conteudo {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+   }
+
+   .wheel-wrap {
+      --size: min(100%, 540px);
+      min-width: 0;
+   }
+}

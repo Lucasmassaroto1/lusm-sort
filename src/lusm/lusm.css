@@ -1,0 +1,529 @@
+/* LUSM: fixo no canto de baixo à direita, em cima do rodapé quando ele aparece. */
+.lusm {
+   --tamanho-lusm: 72px;
+   position: fixed;
+   right: 10px;
+   bottom: calc(6px + var(--deslocamento-do-rodape, 0px));
+   z-index: 40;
+   width: var(--tamanho-lusm);
+   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), bottom 0.2s;
+}
+
+@media (min-width: 1024px) {
+   .lusm {
+      --tamanho-lusm: 112px;
+      right: 18px;
+   }
+}
+
+@media (min-width: 1600px) {
+   .lusm {
+      --tamanho-lusm: 128px;
+      right: 28px;
+   }
+}
+
+/* Celular rolando: fica só o topo da cabeça aparecendo. */
+.lusm.escondido {
+   transform: translateY(58%);
+}
+
+.lusm-robo {
+   display: block;
+   width: 100%;
+   padding: 0;
+   border: none;
+   border-radius: 16px;
+   background: none;
+   cursor: pointer;
+   transform-origin: 50% 100%;
+   -webkit-tap-highlight-color: transparent;
+}
+
+.lusm:not(.visivel) .lusm-robo {
+   opacity: 0;
+   transform: translateY(130%);
+}
+
+.robo {
+   display: block;
+   width: 100%;
+   height: auto;
+   overflow: visible;
+}
+
+/* ---------- partes do desenho ---------- */
+.robo-rosto {
+   fill: #7ef0d8;
+   font-family: var(--fonte-monoespacada);
+   font-weight: 800;
+   text-anchor: middle;
+   dominant-baseline: middle;
+   filter: url(#filtro-brilho);
+}
+
+.robo-tela-texto {
+   fill: #7ef0d8;
+   font-family: var(--fonte-monoespacada);
+   font-size: 9px;
+   font-weight: 800;
+   opacity: 0.75;
+}
+
+.robo-flutuando {
+   animation: robo-flutuando 3.2s ease-in-out infinite;
+}
+
+.robo-sombra {
+   transform-box: view-box;
+   transform-origin: 100px 204px;
+   animation: sombra-encolhendo 3.2s ease-in-out infinite;
+}
+
+.robo-antena {
+   animation: antena-pulsando 2.4s ease-in-out infinite;
+}
+
+.robo-piscada {
+   transform-box: fill-box;
+   transform-origin: center;
+   animation: olhos-piscando 5s infinite;
+}
+
+.robo-olhos {
+   transition: transform 0.15s ease-out;
+}
+
+.robo-braco-direito {
+   transform-box: view-box;
+   transform-origin: 166px 98px;
+}
+
+.robo-braco-esquerdo {
+   transform-box: view-box;
+   transform-origin: 34px 98px;
+}
+
+.robo-sono,
+.robo-duvida {
+   opacity: 0;
+}
+
+@keyframes robo-flutuando {
+   50% {
+      transform: translateY(-6px);
+   }
+}
+
+@keyframes sombra-encolhendo {
+   50% {
+      transform: scale(0.82);
+      opacity: 0.22;
+   }
+}
+
+@keyframes antena-pulsando {
+   50% {
+      opacity: 0.35;
+   }
+}
+
+@keyframes olhos-piscando {
+   0%,
+   95%,
+   100% {
+      transform: scaleY(1);
+   }
+   97% {
+      transform: scaleY(0.1);
+   }
+}
+
+/* ---------- dormindo ---------- */
+.lusm.dormindo .robo-flutuando {
+   animation-duration: 6s;
+}
+
+.lusm.dormindo .robo-antena {
+   opacity: 0.15;
+   animation: none;
+}
+
+.lusm.dormindo .robo-piscada {
+   animation: none;
+}
+
+.lusm.dormindo .robo-sono {
+   animation: sono-subindo 2.4s ease-in-out infinite;
+}
+
+@keyframes sono-subindo {
+   0% {
+      opacity: 0;
+      transform: translate(0, 6px);
+   }
+   30% {
+      opacity: 1;
+   }
+   100% {
+      opacity: 0;
+      transform: translate(8px, -14px);
+   }
+}
+
+/* Perdido (404): pontos de interrogação sobem da cabeça. */
+.lusm[data-rosto="perdido"] .robo-duvida {
+   animation: duvida-subindo 2s ease-in-out infinite;
+}
+
+@keyframes duvida-subindo {
+   0% {
+      opacity: 0;
+      transform: translateY(8px);
+   }
+   30% {
+      opacity: 1;
+   }
+   100% {
+      opacity: 0;
+      transform: translateY(-12px);
+   }
+}
+
+/* ---------- animações (data-animacao) ---------- */
+.lusm[data-animacao="chegar"] .lusm-robo {
+   animation: robo-chegando 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.lusm[data-animacao="acenar"] .robo-braco-direito {
+   animation: braco-acenando 1.4s ease-in-out;
+}
+
+.lusm[data-animacao="apontar"] .robo-braco-esquerdo {
+   animation: braco-apontando 1.2s ease-in-out;
+}
+
+.lusm[data-animacao="pular"] .lusm-robo {
+   animation: robo-pulando 0.7s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.lusm[data-animacao="balancar"] .lusm-robo {
+   animation: robo-balancando 1.2s ease-in-out;
+}
+
+.lusm[data-animacao="comemorar"] .lusm-robo {
+   animation: robo-pulando 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+
+.lusm[data-animacao="comemorar"] .robo-braco-direito {
+   animation: braco-direito-para-cima 0.4s ease-in-out 4 alternate;
+}
+
+.lusm[data-animacao="comemorar"] .robo-braco-esquerdo {
+   animation: braco-esquerdo-para-cima 0.4s ease-in-out 4 alternate;
+}
+
+.lusm[data-animacao="girar"] .lusm-robo {
+   transform-origin: 50% 55%;
+   animation: robo-girando 0.9s ease-in-out;
+}
+
+.lusm[data-animacao="mortal"] .lusm-robo {
+   transform-origin: 50% 55%;
+   animation: robo-mortal 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+.lusm[data-animacao="pirueta"] .lusm-robo {
+   animation: robo-pirueta 1.2s ease-in-out;
+}
+
+.lusm[data-animacao="crescer"] .lusm-robo {
+   animation: robo-crescendo 1.3s ease-out;
+}
+
+.lusm[data-animacao="dancar"] .lusm-robo {
+   animation: robo-dancando 0.6s ease-in-out 4;
+}
+
+.lusm[data-animacao="dancar"] .robo-braco-direito {
+   animation: braco-direito-para-cima 0.3s ease-in-out 8 alternate;
+}
+
+.lusm[data-animacao="dancar"] .robo-braco-esquerdo {
+   animation: braco-esquerdo-para-cima 0.3s ease-in-out 8 alternate;
+}
+
+.lusm[data-animacao="passear"] .lusm-robo {
+   animation: robo-passeando 6s ease-in-out;
+}
+
+.lusm[data-animacao="passear"] .lusm-balao {
+   display: none;
+}
+
+.lusm[data-animacao="tontura"] .lusm-robo {
+   animation: robo-tonto 0.6s ease-in-out 4;
+}
+
+.lusm[data-animacao="cair"] .lusm-robo {
+   animation: robo-caindo 1.1s cubic-bezier(0.3, 0, 0.4, 1) both;
+}
+
+.lusm[data-animacao="procurar"] .lusm-robo {
+   animation: robo-procurando 1.2s ease-in-out 2;
+}
+
+.lusm[data-animacao="procurar"] .robo-olhos {
+   animation: olhos-procurando 1.2s ease-in-out 2;
+}
+
+.lusm[data-animacao="cocar"] .robo-braco-direito {
+   animation: braco-cocando 1.6s ease-in-out;
+}
+
+@keyframes robo-chegando {
+   from {
+      opacity: 0;
+      transform: translateY(130%);
+   }
+}
+
+@keyframes braco-acenando {
+   20%,
+   60% {
+      transform: rotate(-150deg);
+   }
+   40%,
+   80% {
+      transform: rotate(-115deg);
+   }
+}
+
+@keyframes braco-apontando {
+   25%,
+   75% {
+      transform: rotate(95deg);
+   }
+}
+
+@keyframes braco-direito-para-cima {
+   to {
+      transform: rotate(-150deg);
+   }
+}
+
+@keyframes braco-esquerdo-para-cima {
+   to {
+      transform: rotate(150deg);
+   }
+}
+
+@keyframes braco-cocando {
+   20%,
+   80% {
+      transform: rotate(-165deg);
+   }
+   35%,
+   65% {
+      transform: rotate(-150deg);
+   }
+   50% {
+      transform: rotate(-170deg);
+   }
+}
+
+@keyframes robo-pulando {
+   40% {
+      transform: translateY(-28%);
+   }
+   70% {
+      transform: translateY(0) scale(1.06, 0.92);
+   }
+}
+
+@keyframes robo-balancando {
+   25% {
+      transform: rotate(-8deg);
+   }
+   60% {
+      transform: rotate(7deg);
+   }
+   85% {
+      transform: rotate(-3deg);
+   }
+}
+
+@keyframes robo-girando {
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+@keyframes robo-mortal {
+   30% {
+      transform: translateY(-45%) rotate(-150deg);
+   }
+   65% {
+      transform: translateY(-45%) rotate(-330deg);
+   }
+   100% {
+      transform: translateY(0) rotate(-360deg);
+   }
+}
+
+@keyframes robo-pirueta {
+   to {
+      transform: perspective(400px) rotateY(720deg);
+   }
+}
+
+@keyframes robo-crescendo {
+   35% {
+      transform: scale(1.45);
+   }
+   55% {
+      transform: scale(0.88);
+   }
+   72% {
+      transform: scale(1.1);
+   }
+   88% {
+      transform: scale(0.97);
+   }
+}
+
+@keyframes robo-dancando {
+   25% {
+      transform: rotate(-10deg) translateY(-6%);
+   }
+   75% {
+      transform: rotate(10deg) translateY(-6%);
+   }
+}
+
+@keyframes robo-passeando {
+   45% {
+      transform: translateX(var(--distancia-do-passeio, -200px));
+   }
+   50% {
+      transform: translateX(var(--distancia-do-passeio, -200px)) scaleX(-1);
+   }
+   95% {
+      transform: translateX(0) scaleX(-1);
+   }
+   100% {
+      transform: translateX(0) scaleX(1);
+   }
+}
+
+@keyframes robo-tonto {
+   25% {
+      transform: rotate(-12deg) translateX(-4%);
+   }
+   75% {
+      transform: rotate(12deg) translateX(4%);
+   }
+}
+
+@keyframes robo-caindo {
+   0% {
+      opacity: 0;
+      transform: translateY(-110vh) rotate(-25deg);
+   }
+   10% {
+      opacity: 1;
+   }
+   70% {
+      transform: translateY(0) rotate(4deg) scale(1.05, 0.9);
+   }
+   85% {
+      transform: translateY(-6%) rotate(-2deg);
+   }
+}
+
+@keyframes robo-procurando {
+   25% {
+      transform: rotate(-6deg);
+   }
+   75% {
+      transform: rotate(6deg);
+   }
+}
+
+@keyframes olhos-procurando {
+   25% {
+      transform: translate(-5px, -1px);
+   }
+   75% {
+      transform: translate(5px, -1px);
+   }
+}
+
+/* ---------- balão de fala ---------- */
+.lusm-balao {
+   position: absolute;
+   right: calc(100% + 8px);
+   bottom: 18%;
+   width: max-content;
+   max-width: min(340px, calc(100vw - var(--tamanho-lusm) - 36px));
+   padding: 8px 40px 10px 12px;
+   border: 1px solid var(--borda);
+   border-radius: 12px 12px 4px 12px;
+   background: var(--painel);
+   box-shadow: var(--sombra);
+   color: var(--texto);
+   font-size: 14px;
+   line-height: 1.45;
+   animation: balao-aparece 0.2s ease-out;
+}
+
+.lusm-balao[hidden] {
+   display: none;
+}
+
+.lusm-balao-nome {
+   display: block;
+   color: var(--destaque);
+   font-family: var(--fonte-monoespacada);
+   font-size: 11px;
+   font-weight: 800;
+}
+
+.lusm-balao-texto {
+   min-height: 1.45em;
+}
+
+.lusm-balao-fechar {
+   position: absolute;
+   top: 0;
+   right: 0;
+   width: 40px;
+   height: 40px;
+   border: none;
+   border-radius: 0 12px 0 10px;
+   background: none;
+   color: var(--texto-suave);
+   font-size: 18px;
+   cursor: pointer;
+}
+
+.lusm-balao-fechar:hover {
+   color: var(--texto);
+}
+
+@keyframes balao-aparece {
+   from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+   }
+}
+
+/* Telas grandes: o balão vai acima do robô, no espaço ao lado do conteúdo. */
+@media (min-width: 1600px) {
+   .lusm-balao {
+      right: 0;
+      bottom: calc(100% + 10px);
+      max-width: 260px;
+      border-radius: 12px 12px 4px 12px;
+   }
+}

@@ -122,7 +122,7 @@ export class SpinRecorder {
     ctx.fill();
     ctx.beginPath();
     ctx.arc(CX, CY, hr + 6, 0, Math.PI * 2);
-    ctx.fillStyle = '#0b0a14';
+    ctx.fillStyle = '#0b0c10';
     ctx.fill();
     const hg = ctx.createRadialGradient(CX - hr * 0.3, CY - hr * 0.4, 2, CX, CY, hr);
     hg.addColorStop(0, '#fff6d0');
@@ -156,34 +156,34 @@ export class SpinRecorder {
     // faixa de baixo: girando ou resultado
     const top = CY + WHEEL / 2 + 30;
     if (this.result) {
-      ctx.fillStyle = '#16142a';
+      ctx.fillStyle = '#121319';
       ctx.strokeStyle = this.result.color;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(40, top, W - 80, H - top - 40, 22);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#9b95c4';
-      ctx.font = "600 24px 'Outfit', sans-serif";
-      ctx.fillText('O SORTEADO É', CX, top + 34);
+      ctx.fillStyle = '#8b8e9c';
+      ctx.font = "600 22px 'JetBrains Mono', monospace";
+      ctx.fillText('o sorteado é', CX, top + 34);
       // Nome inteiro numa linha: diminui a letra até caber (reticências só em último caso).
-      ctx.font = "400 100px 'Bebas Neue', sans-serif";
+      ctx.font = "800 100px 'Inter', sans-serif";
       const { text, fs } = fitLabel(this.result.name, t => ctx.measureText(t).width, {
         maxW: W - 120,
-        maxFs: 72,
+        maxFs: 60,
         minFs: 30,
       });
-      ctx.font = `400 ${fs}px 'Bebas Neue', sans-serif`;
+      ctx.font = `800 ${fs}px 'Inter', sans-serif`;
       ctx.fillStyle = '#ffc83d';
       ctx.fillText(text, CX, top + 92);
     } else {
-      ctx.fillStyle = '#9b95c4';
-      ctx.font = "600 30px 'Outfit', sans-serif";
+      ctx.fillStyle = '#8b8e9c';
+      ctx.font = "600 30px 'Inter', sans-serif";
       ctx.fillText('Girando…', CX, top + 50);
     }
-    ctx.fillStyle = '#5f5a85';
-    ctx.font = "500 18px 'Outfit', sans-serif";
-    ctx.fillText(this.startedAt, CX, H - 22);
+    ctx.fillStyle = '#5c5f6c';
+    ctx.font = "500 17px 'JetBrains Mono', monospace";
+    ctx.fillText(`sorte.lusm.com.br · ${this.startedAt}`, CX, H - 22);
   }
 
   private bg?: HTMLCanvasElement;
@@ -193,7 +193,7 @@ export class SpinRecorder {
     c.width = W;
     c.height = H;
     const ctx = c.getContext('2d')!;
-    ctx.fillStyle = '#0b0a14';
+    ctx.fillStyle = '#0b0c10';
     ctx.fillRect(0, 0, W, H);
     const glow = ctx.createRadialGradient(CX, CY, WHEEL * 0.3, CX, CY, WHEEL * 0.7);
     glow.addColorStop(0, '#ffc83d33');
@@ -208,7 +208,7 @@ export class SpinRecorder {
     tg.addColorStop(0, '#fff3c4');
     tg.addColorStop(1, '#ffc83d');
     ctx.fillStyle = tg;
-    ctx.fillText('LUSM - SORTE', CX, 58);
+    ctx.fillText('SORTE', CX, 58);
     // só guarda depois que a fonte do título carregou (senão ficaria com a fonte reserva)
     if (document.fonts?.check("58px 'Bebas Neue'") !== false) this.bg = c;
     return c;

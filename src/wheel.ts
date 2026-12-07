@@ -158,13 +158,13 @@ export class WheelRenderer {
         ctx.save();
         ctx.translate(R, R);
         ctx.rotate(a0 + seg / 2);
-        ctx.font = '800 100px Outfit';
+        ctx.font = '800 100px Inter';
         const measure = (t: string) => ctx.measureText(t).width;
         const m = measure(entries[i].name);
         // Maior letra em que o texto (começando em right - largura) ainda cabe na grossura da fatia.
         const maxFs = Math.min(56, (1.6 * s * right) / (1 + (1.6 * s * m) / 100));
         const { text: label, fs } = fitLabel(entries[i].name, measure, { maxW, maxFs, minFs: 18 });
-        ctx.font = `800 ${fs}px Outfit`;
+        ctx.font = `800 ${fs}px Inter`;
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         ctx.shadowColor = '#000a';

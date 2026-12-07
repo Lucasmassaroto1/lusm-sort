@@ -1,0 +1,83 @@
+.cabecalho {
+   position: relative;
+   z-index: 5;
+   height: var(--altura-cabecalho);
+   flex: none;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 0 clamp(16px, 3vw, 32px);
+}
+
+.cabecalho-marca {
+   display: inline-flex;
+   align-items: center;
+   border-radius: 6px;
+}
+
+.marca {
+   height: 22px;
+   width: auto;
+   display: block;
+}
+
+.marca-letras {
+   fill: var(--texto);
+}
+
+.marca-ponto {
+   fill: var(--destaque);
+   animation: ponto-pulsando 2.4s ease-in-out infinite;
+}
+
+@keyframes ponto-pulsando {
+   50% {
+      opacity: 0.45;
+   }
+}
+
+.cabecalho-projeto {
+   font-family: var(--fonte-monoespacada);
+   font-size: 14px;
+   font-weight: 600;
+   color: var(--texto-suave);
+   white-space: nowrap;
+}
+
+.cabecalho-projeto span {
+   margin-right: 4px;
+   opacity: 0.6;
+}
+
+.cabecalho-acoes {
+   margin-left: auto;
+   display: flex;
+   gap: 8px;
+}
+
+.botao-icone {
+   width: 44px;
+   height: 44px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 10px;
+   border: 1px solid var(--borda);
+   background: var(--painel);
+   color: var(--texto);
+   cursor: pointer;
+   transition: border-color 0.2s, color 0.2s;
+}
+
+.botao-icone:hover {
+   border-color: var(--destaque);
+   color: var(--destaque);
+}
+
+.botao-icone svg {
+   width: 20px;
+   height: 20px;
+}
+
+
+
